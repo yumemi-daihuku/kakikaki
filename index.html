@@ -161,7 +161,7 @@ body.focus main{grid-template-columns:1fr}
 <div class="bar" style="margin:2px 0 6px"><i id="tb" style="width:100%"></i></div>
 <div class="row" style="margin:4px 0"><input type="number" id="tmin" min="1" max="180" style="width:64px"><small>分</small><button class="pz" data-m="10">10</button><button class="pz" data-m="25">25</button><button class="pz" data-m="45">45</button></div>
 <div class="row" style="margin-top:4px"><button id="go">▶ 開始</button><button id="rs">リセット</button><label class="mut" title="集中と休憩を交互に切り替えます"><input type="checkbox" id="pomo"> ポモドーロ</label></div></div>
-<div class="card"><h3 title="入力が30秒以上空いた間は執筆時間に含めません。一度に100字超の増加(貼り付け)は書いた量に数えません。">✍ 執筆速度(常時計測)</h3>
+<div class="card"><h3 title="入力が30秒以上空いた間は執筆時間に含めません。削除した文字数は差し引かれます(0未満にはなりません)。一度に100字超の増加(貼り付け)は数えません。">✍ 執筆速度(常時計測)</h3>
 <div class="stat"><span>速度</span><b><span id="spm">0</span> 字/分 (<span id="sph">0</span> 字/時)</b></div>
 <div class="stat"><span>書いた量 / 執筆時間</span><b><span id="add">0</span> 字 / <span id="act">00:00</span></b></div>
 <div class="row" style="margin-top:4px"><button id="rsp">記録をリセット</button></div></div>
@@ -199,7 +199,38 @@ body.focus main{grid-template-columns:1fr}
 <div class="mut" style="margin-top:6px">行をタップすると「今日の言葉」に表示します。</div>
 </div></div>
 <script type="application/json" id="wjson">
-[]
+[
+  {"word": "逡巡", "reading": "しゅんじゅん", "meaning": "ためらって決断できずにいること。"},
+  {"word": "刹那", "reading": "せつな", "meaning": "きわめて短い時間。一瞬。"},
+  {"word": "邂逅", "reading": "かいこう", "meaning": "思いがけなく出会うこと。"},
+  {"word": "揺蕩う", "reading": "たゆたう", "meaning": "ゆらゆらと揺れ動く。ただよう。"},
+  {"word": "黄昏", "reading": "たそがれ", "meaning": "夕暮れ時。盛りを過ぎた頃のたとえにも使う。"},
+  {"word": "暁", "reading": "あかつき", "meaning": "夜明け前後の、空がほのかに明るくなる頃。"},
+  {"word": "憧憬", "reading": "しょうけい", "meaning": "あこがれること。"},
+  {"word": "寂寥", "reading": "せきりょう", "meaning": "ひっそりとして寂しいさま。"},
+  {"word": "朧", "reading": "おぼろ", "meaning": "ぼんやりとかすんで、はっきりしないさま。"},
+  {"word": "蒼穹", "reading": "そうきゅう", "meaning": "青く澄んだ大空。"},
+  {"word": "微睡む", "reading": "まどろむ", "meaning": "うとうとと浅く眠る。"},
+  {"word": "慟哭", "reading": "どうこく", "meaning": "悲しみのあまり、声をあげて泣くこと。"},
+  {"word": "瞑目", "reading": "めいもく", "meaning": "目を閉じること。安らかに死ぬことも指す。"},
+  {"word": "嗚咽", "reading": "おえつ", "meaning": "声をつまらせて泣くこと。"},
+  {"word": "彷徨う", "reading": "さまよう", "meaning": "あてもなく歩き回る。"},
+  {"word": "面影", "reading": "おもかげ", "meaning": "記憶に残る顔かたち。昔の名残。"},
+  {"word": "逢魔が時", "reading": "おうまがとき", "meaning": "夕暮れの薄暗い頃。魔物に出会いやすい時刻とされた。"},
+  {"word": "暗澹", "reading": "あんたん", "meaning": "暗く、見通しが立たないさま。"},
+  {"word": "訥々", "reading": "とつとつ", "meaning": "口ごもりながら、つかえつつ話すさま。"},
+  {"word": "翳り", "reading": "かげり", "meaning": "光がさえぎられて暗くなること。勢いが衰える兆し。"},
+  {"word": "仄か", "reading": "ほのか", "meaning": "かすかで、はっきりしないさま。"},
+  {"word": "凪", "reading": "なぎ", "meaning": "風がやんで、海面が静かになること。"},
+  {"word": "木漏れ日", "reading": "こもれび", "meaning": "木の葉の間からさし込む日の光。"},
+  {"word": "燦然", "reading": "さんぜん", "meaning": "きらびやかに輝くさま。"},
+  {"word": "静謐", "reading": "せいひつ", "meaning": "静かで落ち着いていること。"},
+  {"word": "慈雨", "reading": "じう", "meaning": "日照りの後に降る恵みの雨。"},
+  {"word": "些細", "reading": "ささい", "meaning": "ごくわずかで、取るに足りないさま。"},
+  {"word": "茫然", "reading": "ぼうぜん", "meaning": "あっけにとられ、我を忘れるさま。"},
+  {"word": "蠢く", "reading": "うごめく", "meaning": "虫などがもぞもぞと動く。"},
+  {"word": "薫風", "reading": "くんぷう", "meaning": "初夏に若葉の上を吹き渡る爽やかな風。"}
+]
 </script>
 <script>
 (function(){
@@ -350,7 +381,7 @@ if(Array.isArray(d.ex)){d.ex.forEach(function(x){if(typeof x==="string"&&EX.inde
 if(first)openStory(first,true);$("saved").textContent="復元しました"}catch(e){$("saved").textContent="復元に失敗しました(バックアップファイルを確認してください)"}inp.value=""};r.readAsText(f)};
 var ht=null;
 ed.addEventListener("input",function(){
-var n=[...ed.value].length,d=n-prevLen,now=Date.now();if(d>0&&d<=100){added+=d;logAdd(d,0)}if(lastIn){var gp=Math.min((now-lastIn)/1000,IDLE);active+=gp;logAdd(0,gp)}lastIn=now;prevLen=n;updDG();
+var n=[...ed.value].length,d=n-prevLen,now=Date.now();if(d!==0&&d<=100){added=Math.max(0,added+d);logAdd(d,0)}if(lastIn){var gp=Math.min((now-lastIn)/1000,IDLE);active+=gp;logAdd(0,gp)}lastIn=now;prevLen=n;updDG();
 stats();speed();later();clearTimeout(ht);ht=setTimeout(highlight,120)});
 window.addEventListener("resize",function(){highlight()});
 ed.addEventListener("scroll",function(){hl.scrollTop=ed.scrollTop});
@@ -371,7 +402,7 @@ renderEx();
 var LOG={},LOGD=0,DG=parseInt(sg("dg","0"))||0,PG="w",curRec=null,pt=null,qs="",sel={ch:null,wd:null,tm:null};
 try{LOG=JSON.parse(sg("log","{}"))||{}}catch(e){}
 function dkey(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
-function logAdd(c,t){var k=dkey(new Date()),e=LOG[k]||(LOG[k]={c:0,t:0});e.c+=c;e.t+=t;LOGD=1}
+function logAdd(c,t){var k=dkey(new Date()),e=LOG[k]||(LOG[k]={c:0,t:0});e.c=Math.max(0,e.c+c);e.t+=t;LOGD=1}
 function updDG(){var c=(LOG[dkey(new Date())]||{c:0}).c;$("dgt").textContent=DG?"今日 "+c+" / "+DG+"字"+(c>=DG?" ・今日の目標を達成しました":""):""}
 function qa(s){return esc(String(s)).replace(/"/g,"&quot;")}
 var TY={ch:{k:"cr",t:"登場人物",f:[["名前"],["読み"],["年齢"],["性別"],["種族"],["性格","t"],["外見","t"],["一人称"],["二人称"],["口調"],["好きなもの"],["嫌いなもの"],["能力","t"],["所属"],["備考","t"]]},
@@ -405,7 +436,7 @@ var h=pgHead("執筆統計")+'<div class="cg">'+
 '<div class="card"><h3>文字数</h3>'+r("全作品の総文字数",L(tc))+r("今日書いた文字数",L(td.c))+r("今週(月曜始まり)",L(wk.c))+r("今月",L(mo.c))+r("1日平均(執筆した日)",days.length?L(Math.round(all.c/days.length)):"-")+"</div>"+
 '<div class="card"><h3>時間・速度</h3>'+r("累計執筆時間",fmtT(all.t))+r("今日の執筆時間",fmtT(td.t))+r("平均執筆速度",all.t>=5?(all.c/(all.t/60)).toFixed(1)+" 字/分":"-")+r("最長連続執筆日数",best+"日")+"</div>"+
 '<div class="card"><h3>過去7日間</h3><div class="bars">'+w7.map(function(x){return"<div><small>"+L(x.c)+'</small><i style="height:'+Math.round(x.c/mx*100)+'px"></i>'+x.l+"</div>"}).join("")+"</div></div></div>"+
-'<p class="mut">統計は、この機能の追加以降の入力から記録されます。「書いた文字数」は入力で増えた文字数で、削除しても減りません(貼り付けなど一度に100字超の増加は数えません)。</p>';
+'<p class="mut">統計は、この機能の追加以降の入力から記録されます。「書いた文字数」は、入力で増えた文字数から削除した文字数を差し引いた値です(その日は0未満になりません)。貼り付けなど、一度に100字を超える増加は数えません。</p>';
 $("pg-x").innerHTML=h}
 function showPage(p){if(PG==="w"){syncCur();saveStory(IDX.cur)}PG=p;document.querySelector("main").style.display=p==="w"?"":"none";$("pg-x").style.display=p==="w"?"none":"block";
 Array.prototype.forEach.call(document.querySelectorAll("#tabs button"),function(b){b.classList.toggle("on",b.dataset.p===p)});
@@ -544,7 +575,7 @@ setInterval(function(){speed();tick()},250);setInterval(function(){if(running)sa
 function clean(a){var seen={},o=[];a.forEach(function(x){if(x&&typeof x.word==="string"&&x.word.trim()&&typeof x.meaning==="string"&&!seen[x.word.trim()]){var w=x.word.trim();seen[w]=1;o.push({word:w,reading:String(x.reading||"").trim(),meaning:x.meaning.trim()})}});return o}
 function parse(t){try{var v=JSON.parse(t);if(!Array.isArray(v)&&v&&Array.isArray(v.words))v=v.words;return Array.isArray(v)?clean(v):null}catch(e){return null}}
 var W=[],wi=0,wt=null;
-function showW(){var w=W[wi];if(!w){$("wd").textContent="言葉がありません";$("wm").textContent="words.json を読み込めないか、中身が空です。ファイルを直接開かず、GitHub Pagesなどweb経由で開いているか確認してください。";return}$("wd").textContent=w.word+(w.reading?"("+w.reading+")":"");$("wm").textContent=w.meaning}
+function showW(){var w=W[wi];if(!w){$("wd").textContent="言葉がありません";$("wm").textContent="words.json に語を追加してください。";return}$("wd").textContent=w.word+(w.reading?"("+w.reading+")":"");$("wm").textContent=w.meaning}
 var FIXW=sg("wfix","");
 function isFixed(){return !!FIXW&&W.some(function(x){return x.word===FIXW})}
 function fxLbl(){var b=$("wfx"),f=isFixed();b.textContent=f?"📍 固定解除":"📌 固定";b.style.borderColor=f?"var(--ac)":"";b.style.color=f?"var(--ac)":""}
